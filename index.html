@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>놀이방</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
+<meta property="og:title" content="놀이방 점수 내기"><meta property="og:description" content="30초 미니게임 9가지">
+<style>html,body{height:100%;margin:0}body{display:grid;place-items:center;background:#7a3517;color:#fff1cf;font:20px/1.5 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;text-align:center;padding:0 20px;box-sizing:border-box}</style></head>
+<body><p id="m">놀이방 문 여는 중…</p><script>
+(async()=>{const say=t=>document.getElementById('m').textContent=t;
+let k=(/^#([0-9a-f]{32})(?![0-9a-z])/.exec(location.hash)||[])[1];
+try{k?localStorage.setItem('playroom-key',k):k=localStorage.getItem('playroom-key')}catch(e){}
+if(!k)return say('초대 링크로 들어와 주세요. 받은 링크를 끝까지 전부 눌러야 열려요.');
+try{const r=await fetch('play.bin',{cache:'no-cache'});if(!r.ok)throw 0;const b=new Uint8Array(await r.arrayBuffer());
+const c=await crypto.subtle.importKey('raw',Uint8Array.from(k.match(/../g),x=>parseInt(x,16)),'AES-GCM',false,['decrypt']);
+let t;try{t=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(0,12)},c,b.slice(12)))}catch(e){try{localStorage.removeItem('playroom-key')}catch(e){}return say('링크가 올바르지 않아요. 받은 링크를 다시 확인해 주세요.')}
+window.PLAYKEY=k;document.open();document.write(t);document.close()}catch(e){say('인터넷 연결을 확인하고 다시 열어 주세요.')}})();
+</script></body></html>
